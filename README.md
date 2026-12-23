@@ -39,4 +39,4 @@ NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR 
 
 This mirror is in no way affiliated with Mojang Studios, nor should it be considered a project endorsed by Mojang Studios.
 
-По вопросам работы зеркала пишите на [contact@circlemc.ru](mailto:contact@circlemc.ru).
+По вопросам работы зеркала пишите в [Telegram](https://t.me/bummy1337).

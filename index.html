@@ -1,1747 +1,333 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Legacy Launcher Mirror - Легендарный лаунчер Minecraft</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <meta property="og:title" content="Legacy Mirror">
-    <link rel="icon" type="image/x-icon" href="assets/favicon.png">
-    <meta property="og:description" content="Неофициальное зеркало самого быстрого и безопасного лаунчера.">
-    <meta property="og:type" content="article">
-    <meta property="og:url" content="https://bummy1337.github.io/legacylauncher">
-    <meta property="og:image" content="https://raw.githubusercontent.com/bUmmy1337/legacylauncher/refs/heads/main/assets/image.png">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <style>
-        :root {
-            /* Default theme - Vibrant Purple */
-            --primary-color: #8b5cf6;
-            --secondary-color: #6366f1;
-            --dark-color: #7c3aed;
-            --light-color: #8b5cf620;
-            --accent-color: #ec4899;
-            --bg-dark: #0a0a0a;
-            --bg-medium: #111111;
-            --bg-light: #1a1a1a;
-            --card-bg: #141414;
-            --text-primary: #ffffff;
-            --text-secondary: #a0a0a0;
-            --border-color: #2a2a2a;
-        }
-
-        /* Vibrant Themes */
-        [data-theme="vibrant-pink"] {
-            --primary-color: #ec4899;
-            --secondary-color: #f472b6;
-            --dark-color: #db2777;
-            --light-color: #ec489920;
-        }
-
-        [data-theme="vibrant-orange"] {
-            --primary-color: #f97316;
-            --secondary-color: #fb923c;
-            --dark-color: #ea580c;
-            --light-color: #f9731620;
-        }
-
-        [data-theme="vibrant-yellow"] {
-            --primary-color: #eab308;
-            --secondary-color: #facc15;
-            --dark-color: #ca8a04;
-            --light-color: #eab30820;
-        }
-
-        [data-theme="vibrant-mint"] {
-            --primary-color: #10b981;
-            --secondary-color: #34d399;
-            --dark-color: #059669;
-            --light-color: #10b98120;
-        }
-
-        [data-theme="vibrant-blue"] {
-            --primary-color: #3b82f6;
-            --secondary-color: #60a5fa;
-            --dark-color: #2563eb;
-            --light-color: #3b82f620;
-        }
-
-        [data-theme="vibrant-purple"] {
-            --primary-color: #8b5cf6;
-            --secondary-color: #6366f1;
-            --dark-color: #7c3aed;
-            --light-color: #8b5cf620;
-        }
-
-        /* Pastel Themes */
-        [data-theme="pastel-pink"] {
-            --primary-color: #f9a8d4;
-            --secondary-color: #fbcfe8;
-            --dark-color: #f472b6;
-            --light-color: #f9a8d420;
-        }
-
-        [data-theme="pastel-orange"] {
-            --primary-color: #fed7aa;
-            --secondary-color: #ffedd5;
-            --dark-color: #fdba74;
-            --light-color: #fed7aa20;
-        }
-
-        [data-theme="pastel-yellow"] {
-            --primary-color: #fef3c7;
-            --secondary-color: #fffbeb;
-            --dark-color: #fde68a;
-            --light-color: #fef3c720;
-        }
-
-        [data-theme="pastel-mint"] {
-            --primary-color: #a7f3d0;
-            --secondary-color: #d1fae5;
-            --dark-color: #6ee7b7;
-            --light-color: #a7f3d020;
-        }
-
-        [data-theme="pastel-blue"] {
-            --primary-color: #bfdbfe;
-            --secondary-color: #dbeafe;
-            --dark-color: #93c5fd;
-            --light-color: #bfdbfe20;
-        }
-
-        [data-theme="pastel-purple"] {
-            --primary-color: #ddd6fe;
-            --secondary-color: #e9d5ff;
-            --dark-color: #c4b5fd;
-            --light-color: #ddd6fe20;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background: var(--bg-dark);
-            color: var(--text-primary);
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            overflow-x: hidden;
-            transition: all 0.3s ease;
-        }
-
-        /* Плавный анимированный фон */
-        body::before {
-            content: '';
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: 
-                linear-gradient(45deg, var(--light-color) 0%, transparent 70%),
-                linear-gradient(-45deg, transparent 30%, var(--light-color) 100%),
-                linear-gradient(90deg, var(--light-color) 0%, transparent 50%, var(--light-color) 100%);
-            background-size: 400% 400%;
-            z-index: -1;
-            animation: gradientShift 15s ease-in-out infinite;
-            filter: blur(60px);
-        }
-
-        @keyframes gradientShift {
-            0% { 
-                background-position: 0% 50%, 100% 50%, 0% 50%;
-            }
-            25% { 
-                background-position: 100% 0%, 0% 100%, 50% 0%;
-            }
-            50% { 
-                background-position: 100% 100%, 0% 0%, 100% 50%;
-            }
-            75% { 
-                background-position: 0% 100%, 100% 0%, 50% 100%;
-            }
-            100% { 
-                background-position: 0% 50%, 100% 50%, 0% 50%;
-            }
-        }
-
-        /* Language Switcher */
-        .language-switcher {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .language-toggle {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
-            padding: 0.5rem 0.8rem;
-            color: var(--text-primary);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.85rem;
-            transition: all 0.3s;
-            min-width: 70px;
-            justify-content: center;
-            text-transform: uppercase;
-            font-weight: 600;
-        }
-
-        .language-toggle:hover {
-            background: var(--bg-light);
-            border-color: var(--primary-color);
-            transform: translateY(-2px);
-        }
-
-        .language-toggle.active {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            border-color: var(--primary-color);
-            color: white;
-        }
-
-        .flag-icon {
-            width: 18px;
-            height: 12px;
-            border-radius: 2px;
-            display: inline-block;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.3);
-        }
-
-        .flag-ru {
-            background: linear-gradient(to bottom, #ffffff 33%, #0039a6 33%, #0039a6 66%, #d52b1e 66%);
-        }
-
-        .flag-en {
-    width: 18px;
-    height: 12px;
-    border-radius: 2px;
-    display: inline-block;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
-    background: linear-gradient(to bottom, 
-        #b22234 0%, #b22234 7.7%, 
-        #ffffff 7.7%, #ffffff 15.4%, 
-        #b22234 15.4%, #b22234 23.1%, 
-        #ffffff 23.1%, #ffffff 30.8%, 
-        #b22234 30.8%, #b22234 38.5%, 
-        #ffffff 38.5%, #ffffff 46.2%, 
-        #b22234 46.2%, #b22234 53.9%, 
-        #ffffff 53.9%, #ffffff 61.6%, 
-        #b22234 61.6%, #b22234 69.3%, 
-        #ffffff 69.3%, #ffffff 77%, 
-        #b22234 77%, #b22234 84.7%, 
-        #ffffff 84.7%, #ffffff 92.4%, 
-        #b22234 92.4%, #b22234 100%);
-    position: relative;
-}
-.flag-en::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 40%;
-    height: 54%;
-    background: #3c3b6e;
-    border-radius: 2px 0 0 0;
-}
-
-        /* Theme Switcher */
-        .theme-switcher {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 1000;
-        }
-
-        .theme-toggle {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 50px;
-            padding: 0.8rem 1.2rem;
-            color: var(--text-primary);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.9rem;
-            transition: all 0.3s;
-        }
-
-        .theme-toggle:hover {
-            background: var(--bg-light);
-            border-color: var(--primary-color);
-        }
-
-        .theme-menu {
-            position: absolute;
-            bottom: 100%;
-            right: 0;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 1rem;
-            margin-bottom: 10px;
-            display: none;
-            min-width: 200px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-        }
-
-        .theme-menu.active {
-            display: block;
-        }
-
-        .theme-section {
-            margin-bottom: 1rem;
-        }
-
-        .theme-section:last-child {
-            margin-bottom: 0;
-        }
-
-        .theme-section h4 {
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: var(--text-secondary);
-            margin-bottom: 0.5rem;
-        }
-
-        .theme-options {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 0.5rem;
-        }
-
-        .theme-option {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .theme-option::before {
-            content: '';
-            position: absolute;
-            inset: 2px;
-            border-radius: 8px;
-            background: var(--bg-dark);
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .theme-option:hover::before {
-            opacity: 0.3;
-        }
-
-        .theme-option.active {
-            box-shadow: 0 0 0 2px var(--primary-color);
-        }
-
-        /* Theme color previews */
-        .theme-option[data-theme="vibrant-pink"] { background: linear-gradient(135deg, #ec4899, #f472b6); }
-        .theme-option[data-theme="vibrant-orange"] { background: linear-gradient(135deg, #f97316, #fb923c); }
-        .theme-option[data-theme="vibrant-yellow"] { background: linear-gradient(135deg, #eab308, #facc15); }
-        .theme-option[data-theme="vibrant-mint"] { background: linear-gradient(135deg, #10b981, #34d399); }
-        .theme-option[data-theme="vibrant-blue"] { background: linear-gradient(135deg, #3b82f6, #60a5fa); }
-        .theme-option[data-theme="vibrant-purple"] { background: linear-gradient(135deg, #8b5cf6, #6366f1); }
-        
-        .theme-option[data-theme="pastel-pink"] { background: linear-gradient(135deg, #f9a8d4, #fbcfe8); }
-        .theme-option[data-theme="pastel-orange"] { background: linear-gradient(135deg, #fed7aa, #ffedd5); }
-        .theme-option[data-theme="pastel-yellow"] { background: linear-gradient(135deg, #fef3c7, #fffbeb); }
-        .theme-option[data-theme="pastel-mint"] { background: linear-gradient(135deg, #a7f3d0, #d1fae5); }
-        .theme-option[data-theme="pastel-blue"] { background: linear-gradient(135deg, #bfdbfe, #dbeafe); }
-        .theme-option[data-theme="pastel-purple"] { background: linear-gradient(135deg, #ddd6fe, #e9d5ff); }
-
-        /* Navigation */
-        .navbar {
-            background: rgba(17, 17, 17, 0.8);
-            backdrop-filter: blur(20px);
-            padding: 1.2rem 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .navbar-left {
-            display: flex;
-            align-items: center;
-            gap: 3rem;
-        }
-
-        .navbar-right {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .logo {
-            font-family: 'Unbounded', sans-serif;
-            font-size: 1.4rem;
-            font-weight: 600;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.5px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 2.5rem;
-            align-items: center;
-        }
-
-        .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.95rem;
-            transition: all 0.3s;
-            position: relative;
-        }
-
-        .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-            transition: width 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--text-primary);
-        }
-
-        .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        /* Hero Section */
-        .hero {
-            padding: 10rem 5% 6rem;
-            text-align: center;
-            position: relative;
-            min-height: 80vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .hero-badge {
-            background: var(--light-color);
-            border: 1px solid var(--primary-color);
-            padding: 0.5rem 1.5rem;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            color: var(--primary-color);
-            font-weight: 600;
-            margin-bottom: 2rem;
-            display: inline-block;
-            animation: pulse 2s ease-in-out infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 0.8; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.05); }
-        }
-
-        .hero h1 {
-            font-family: 'Unbounded', sans-serif;
-            font-size: clamp(3rem, 8vw, 5rem);
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            line-height: 1.1;
-            letter-spacing: -2px;
-        }
-
-        .hero-gradient {
-            background: linear-gradient(135deg, var(--text-primary) 0%, var(--primary-color) 50%, var(--secondary-color) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            font-size: 1.25rem;
-            color: var(--text-secondary);
-            margin-bottom: 3rem;
-            font-weight: 400;
-            max-width: 600px;
-        }
-
-        .download-btn {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: var(--text-primary);
-            padding: 1.2rem 3rem;
-            border-radius: 12px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.8rem;
-            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
-            position: relative;
-            z-index: 10;
-            border: none;
-            cursor: pointer;
-        }
-
-        .download-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 30px rgba(139, 92, 246, 0.4);
-            text-decoration: none;
-        }
-
-        .download-btn i {
-            font-size: 1.1rem;
-        }
-
-        /* Download Section */
-        .download {
-            padding: 6rem 5%;
-            background: var(--bg-medium);
-            position: relative;
-        }
-
-        .download::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, var(--primary-color), var(--secondary-color), transparent);
-        }
-
-        .download h2 {
-            font-family: 'Unbounded', sans-serif;
-            font-size: 2.5rem;
-            text-align: center;
-            margin-bottom: 3rem;
-            font-weight: 600;
-        }
-
-        .download-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .platform-btn {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 1.8rem;
-            border-radius: 16px;
-            text-decoration: none;
-            color: var(--text-primary);
-            display: flex;
-            align-items: center;
-            gap: 1.2rem;
-            transition: all 0.3s;
-            position: relative;
-            overflow: visible;
-        }
-
-        .platform-btn::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            border-radius: 16px;
-            padding: 1px;
-            background: linear-gradient(135deg, transparent, var(--primary-color), var(--secondary-color));
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .platform-btn:hover::before {
-            opacity: 1;
-        }
-
-        .platform-btn:hover {
-            transform: translateY(-4px);
-            background: var(--bg-light);
-            text-decoration: none;
-        }
-
-        .platform-btn i {
-            font-size: 2rem;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            width: 40px;
-        }
-
-        .platform-btn span {
-            font-weight: 500;
-            font-size: 1.05rem;
-        }
-
-        .your-platform {
-            position: absolute;
-            top: -8px;
-            right: -8px;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: var(--text-primary);
-            padding: 0.4rem 1rem;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            box-shadow: 0 2px 10px rgba(139, 92, 246, 0.4);
-        }
-
-        .download-note {
-            text-align: center;
-            margin-top: 3rem;
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-        }
-
-        /* Features Section */
-        .features {
-            padding: 6rem 5%;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .feature-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 3rem 2.5rem;
-            border-radius: 20px;
-            text-align: left;
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .feature-card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, var(--light-color) 0%, transparent 70%);
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .feature-card:hover::before {
-            opacity: 1;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary-color);
-        }
-
-        .feature-icon {
-            font-size: 2.5rem;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 1.5rem;
-            display: inline-block;
-        }
-
-        .feature-card h3 {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.4rem;
-            margin-bottom: 1rem;
-            font-weight: 600;
-        }
-
-        .feature-card p {
-            color: var(--text-secondary);
-            line-height: 1.8;
-        }
-
-        /* FAQ Section */
-        .faq {
-            padding: 6rem 5%;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .faq h2 {
-            font-family: 'Unbounded', sans-serif;
-            text-align: center;
-            margin-bottom: 3rem;
-            font-size: 2.5rem;
-            font-weight: 600;
-        }
-
-        .faq-item {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            margin-bottom: 1rem;
-            border-radius: 16px;
-            overflow: hidden;
-            transition: all 0.3s;
-        }
-
-        .faq-item:hover {
-            border-color: var(--primary-color);
-        }
-
-        .faq-question {
-            padding: 1.8rem 2rem;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: 500;
-            font-size: 1.05rem;
-        }
-
-        .faq-question i {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            transition: transform 0.3s;
-        }
-
-        .faq-answer {
-            padding: 0;
-            max-height: 0;
-            overflow: hidden;
-            transition: all 0.3s ease-out;
-            opacity: 0;
-        }
-
-        .faq-answer.active {
-            padding: 0 2rem 1.8rem;
-            max-height: 500px;
-            opacity: 1;
-        }
-
-        .faq-answer p {
-            color: var(--text-secondary);
-            line-height: 1.8;
-            margin-bottom: 1rem;
-        }
-
-        /* Support Section */
-        .support {
-            padding: 6rem 5%;
-            background: var(--bg-medium);
-            text-align: center;
-        }
-
-        .support h2 {
-            font-family: 'Unbounded', sans-serif;
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            font-weight: 600;
-        }
-
-        .support-grid {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
-            flex-wrap: wrap;
-            max-width: 900px;
-            margin: 0 auto;
-        }
-
-        .support-card {
-            padding: 2rem 3rem;
-            border-radius: 16px;
-            text-decoration: none;
-            color: white;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            transition: all 0.3s;
-            position: relative;
-            overflow: hidden;
-            font-weight: 500;
-        }
-
-        .support-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.1);
-            transform: translateX(-100%);
-            transition: transform 0.3s;
-        }
-
-        .support-card:hover::before {
-            transform: translateX(0);
-        }
-
-        .support-card:hover {
-            text-decoration: none;
-        }
-
-        .support-card i {
-            font-size: 1.8rem;
-        }
-
-        .support-card.discord {
-            background: linear-gradient(135deg, #5865F2, #4752C4);
-        }
-
-        .support-card.vk {
-            background: linear-gradient(135deg, #0077FF, #0066DD);
-        }
-
-        .support-card.telegram {
-            background: linear-gradient(135deg, #0088CC, #0077B5);
-        }
-
-        .support-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--bg-dark);
-            padding: 4rem 5% 2rem;
-            text-align: center;
-            border-top: 1px solid var(--border-color);
-        }
-
-        footer p {
-            color: var(--text-secondary);
-            margin-bottom: 1rem;
-            line-height: 1.8;
-        }
-
-        .social-links {
-            margin: 2rem 0;
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-        }
-
-        .social-links a {
-            width: 50px;
-            height: 50px;
-            border-radius: 12px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-secondary);
-            font-size: 1.3rem;
-            transition: all 0.3s;
-            text-decoration: none;
-        }
-
-        .social-links a:hover {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: var(--text-primary);
-            border-color: transparent;
-            transform: translateY(-3px);
-            text-decoration: none;
-        }
-
-        /* Mobile Menu Button */
-        .mobile-menu {
-            display: none;
-            background: none;
-            border: none;
-            color: var(--text-primary);
-            font-size: 1.5rem;
-            cursor: pointer;
-        }
-
-        /* Language transition animation */
-        .fade-content {
-            opacity: 1;
-            transition: opacity 0.3s ease;
-        }
-
-        .fade-content.fade-out {
-            opacity: 0;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .navbar-left {
-                gap: 1rem;
-            }
-
-            .nav-links {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                width: 100%;
-                background: var(--bg-medium);
-                flex-direction: column;
-                padding: 2rem;
-                border-top: 1px solid var(--border-color);
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .mobile-menu {
-                display: block;
-            }
-
-            .language-switcher {
-                gap: 0.3rem;
-            }
-
-            .language-toggle {
-                padding: 0.4rem 0.6rem;
-                font-size: 0.8rem;
-                min-width: 60px;
-            }
-
-            .hero {
-                padding: 8rem 5% 4rem;
-                min-height: 70vh;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-                letter-spacing: -1px;
-            }
-
-            .hero p {
-                font-size: 1.1rem;
-            }
-
-            .download-btn {
-                padding: 1rem 2rem;
-                font-size: 1rem;
-            }
-
-            .features {
-                grid-template-columns: 1fr;
-                gap: 1.5rem;
-            }
-
-            .support-card {
-                width: 100%;
-                justify-content: center;
-            }
-
-            .download h2, .faq h2, .support h2 {
-                font-size: 2rem;
-            }
-
-            .theme-switcher {
-                bottom: 10px;
-                right: 10px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            body {
-                font-size: 0.95rem;
-            }
-
-            .hero h1 {
-                font-size: 2rem;
-            }
-
-            .download-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .platform-btn {
-                padding: 1.5rem;
-            }
-
-            .faq-question {
-                padding: 1.5rem;
-                font-size: 1rem;
-            }
-
-            .navbar {
-                padding: 1rem 5%;
-            }
-
-            .language-toggle {
-                padding: 0.3rem 0.5rem;
-                font-size: 0.75rem;
-            }
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .hero > *, .feature-card, .faq-item, .platform-btn {
-            animation: fadeInUp 0.6s ease-out forwards;
-            opacity: 0;
-        }
-
-        .hero > *:nth-child(1) { animation-delay: 0.1s; }
-        .hero > *:nth-child(2) { animation-delay: 0.2s; }
-        .hero > *:nth-child(3) { animation-delay: 0.3s; }
-        .hero > *:nth-child(4) { animation-delay: 0.4s; }
-
-        .feature-card:nth-child(1) { animation-delay: 0.1s; }
-        .feature-card:nth-child(2) { animation-delay: 0.2s; }
-        .feature-card:nth-child(3) { animation-delay: 0.3s; }
-
-        /* Scrollbar Styling */
-        ::-webkit-scrollbar {
-            width: 10px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: var(--bg-dark);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: var(--border-color);
-            border-radius: 5px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: var(--primary-color);
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d1016">
+  <title>Legacy Launcher для Minecraft — LegacyMirror</title>
+  <meta name="description" content="Скачать Legacy Launcher для Minecraft: Java Edition на Windows, macOS и Linux. Неофициальное зеркало с инструкциями и поддержкой.">
+  <meta property="og:title" content="Legacy Launcher — LegacyMirror">
+  <meta property="og:description" content="Бесплатный лаунчер для Minecraft: Java Edition. Загрузки для Windows, macOS и Linux.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://launcher.bummy.ru/">
+  <meta property="og:image" content="https://launcher.bummy.ru/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="assets/brand.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="landscape.js"></script>
+  <script defer src="release.js"></script>
+  <script defer src="app.js"></script>
 </head>
-<body>
-    <!-- Theme Switcher -->
-    <div class="theme-switcher">
-        <button class="theme-toggle" onclick="toggleThemeMenu()">
-            <i class="fas fa-palette"></i>
-            <span data-translate="theme">Тема</span>
-        </button>
-        <div class="theme-menu" id="themeMenu">
-            <div class="theme-section">
-                <h4 data-translate="vibrant">Яркие</h4>
-                <div class="theme-options">
-                    <div class="theme-option" data-theme="vibrant-pink" onclick="setTheme('vibrant-pink')"></div>
-                    <div class="theme-option" data-theme="vibrant-orange" onclick="setTheme('vibrant-orange')"></div>
-                    <div class="theme-option" data-theme="vibrant-yellow" onclick="setTheme('vibrant-yellow')"></div>
-                    <div class="theme-option" data-theme="vibrant-mint" onclick="setTheme('vibrant-mint')"></div>
-                    <div class="theme-option" data-theme="vibrant-blue" onclick="setTheme('vibrant-blue')"></div>
-                    <div class="theme-option active" data-theme="vibrant-purple" onclick="setTheme('vibrant-purple')"></div>
-                </div>
-            </div>
-            <div class="theme-section">
-                <h4 data-translate="pastel">Пастельные</h4>
-                <div class="theme-options">
-                    <div class="theme-option" data-theme="pastel-pink" onclick="setTheme('pastel-pink')"></div>
-                    <div class="theme-option" data-theme="pastel-orange" onclick="setTheme('pastel-orange')"></div>
-                    <div class="theme-option" data-theme="pastel-yellow" onclick="setTheme('pastel-yellow')"></div>
-                    <div class="theme-option" data-theme="pastel-mint" onclick="setTheme('pastel-mint')"></div>
-                    <div class="theme-option" data-theme="pastel-blue" onclick="setTheme('pastel-blue')"></div>
-                    <div class="theme-option" data-theme="pastel-purple" onclick="setTheme('pastel-purple')"></div>
-                </div>
-            </div>
+<body id="home">
+  <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" style="position:absolute">
+    <symbol id="icon-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="icon-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="icon-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="icon-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="icon-palette" viewBox="0 0 24 24">
+      <path d="M12 2a10 10 0 0 0 0 20c1.9 0 2.5-1.5 1.6-3-.8-1.6.1-3.5 2.3-3.5h1.6a4.5 4.5 0 0 0 4.5-4.4C22 6.3 17.7 2 12 2Z"/>
+      <g fill="currentColor" stroke="none"><circle cx="6.8" cy="12.5" r="1.45"/><circle cx="9.2" cy="7.7" r="1.45"/><circle cx="14.4" cy="7" r="1.45"/><circle cx="17.8" cy="10.8" r="1.45"/></g>
+    </symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="icon-up" viewBox="0 0 24 24"><path d="M12 20V4M4 12l8-8 8 8"/></symbol>
+    <symbol id="icon-gallery" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-4.3-4.3a2.4 2.4 0 0 0-3.4 0L4 20"/></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5.8 5 9.5 8 11 3-1.5 8-5.2 8-11V5Z"/><path d="m8.5 11.5 2.5 2.6 4.8-5"/></symbol>
+    <symbol id="icon-windows" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M1.5 2h9.8v9.5H1.5zm11.3 0h9.7v9.5h-9.7zM1.5 13h9.8v9.5H1.5zm11.3 0h9.7v9.5h-9.7z"/></symbol>
+    <symbol id="icon-macos" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M17 1c.1 1.4-.5 2.8-1.3 3.7a4.1 4.1 0 0 1-3.3 1.6c-.2-1.3.4-2.7 1.2-3.6A5 5 0 0 1 17 1Zm4.3 16.3a12.3 12.3 0 0 1-1.9 3.4C18.5 22 17.6 23 16.2 23c-1.2 0-2.1-.8-3.6-.8-1.6 0-2.5.8-3.7.8-1.3 0-2.4-1.2-3.4-2.6C3 17 1.3 10.3 4.8 7.6a5.4 5.4 0 0 1 5.1-1c1 .3 2.1.9 2.6.9.8 0 2.5-1.1 4.3-1.1 1.2 0 3 .5 4.1 2.2-3.6 2.1-3.1 7 .4 8.7Z"/></symbol>
+    <symbol id="icon-linux" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M12 1c-3.3 0-4.4 2.7-4.3 6 0 2.2-1.4 4-2.4 5.6a8.2 8.2 0 0 0-1.4 5.1L2 20.2l.5 1.4 6.4 1.2 1.3-1h3.6l1.3 1 6.4-1.2.5-1.4-1.9-2.5a8.6 8.6 0 0 0-1.4-5.1C17.6 11 16 9.2 16.2 7 16.4 3.7 15.1 1 12 1Zm-2.7 5.3c0-1.8 1.9-1.8 1.9 0v.9l-1.4.7a2.5 2.5 0 0 1-.5-1.6Zm3.4 0c0-1.8 2.2-1.8 2.2 0 0 .7-.2 1.3-.6 1.6l-1.6-.7Zm-3 2.6L12 7.8l2.4 1.1L12 10.3Zm-.3 1.4L12 12l2.5-1.7c1.4 2 2.4 4.8 2.6 6.6l-3 3.2H9.9l-3-3.2c.2-2 .9-4.3 2.5-6.6Z"/>
+    </symbol>
+    <symbol id="icon-chromeos" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4.3"/><path d="M12 7.7h9M8.3 14 3.9 6.3M15.8 14 11 21.7"/></symbol>
+    <symbol id="icon-package" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/></symbol>
+    <symbol id="icon-java" viewBox="0 0 24 24"><path d="M3 9h14v6a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5zM17 10h2a3 3 0 0 1 0 6h-2M6 3v2m4-3v3m4-2v2"/></symbol>
+    <symbol id="icon-portable" viewBox="0 0 24 24"><rect x="6" y="7" width="12" height="15" rx="3"/><path d="M8 7V2h8v5M10 18h4"/></symbol>
+    <symbol id="icon-jar" viewBox="0 0 24 24"><path d="M5 12V4a2 2 0 0 1 2-2h7l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2ZM14 2v6h5M10 12l-2 3 2 3m4-6 2 3-2 3"/></symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .8A11.5 11.5 0 0 0 8.4 23.2c.6.1.8-.3.8-.6v-2.2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1 1.8 2.7 1.3 3.4 1a2.5 2.5 0 0 1 .8-1.6c-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.2-3.1 0 0 .9-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.1-1.2 3.1-1.2.7 1.6.3 2.8.2 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.5.4.8 1.1.8 2.1v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .8Z"/></symbol>
+  </svg>
+  <a href="#main" class="skip" data-en="Skip to content">Перейти к содержимому</a>
+  <header class="header">
+    <div class="wrap bar">
+      <a class="brand" href="#home"><img src="assets/brand.svg" width="37" height="41" alt=""><span>Legacy<span>Mirror</span></span></a>
+      <nav id="navigation" aria-label="Навигация" data-label="Navigation">
+        <a href="#home" aria-current="location" data-en="Home">Главная</a>
+        <a href="#features" data-en="Features">Возможности</a>
+        <a href="#download" data-en="Download">Скачать</a>
+        <a href="#faq">FAQ</a>
+        <a href="#support" data-en="Support">Поддержка</a>
+      </nav>
+      <div class="utilities">
+        <div class="popover">
+          <button class="utility lang-button" type="button" aria-expanded="false" aria-controls="languages" aria-label="Язык · RU" data-label="Language · EN">
+            <svg class="icon"><use href="#icon-globe"/></svg><span>RU</span><svg class="icon tiny"><use href="#icon-down"/></svg>
+          </button>
+          <div class="menu" id="languages" hidden>
+            <button type="button" lang="ru" data-lang="ru" aria-pressed="true">Русский</button>
+            <button type="button" lang="en" data-lang="en" aria-pressed="false">English</button>
+          </div>
         </div>
+        <div class="popover">
+          <button class="utility theme-button" type="button" aria-expanded="false" aria-controls="colors" aria-label="Цвет оформления" data-label="Accent color">
+            <svg class="icon"><use href="#icon-palette"/></svg>
+          </button>
+          <div class="menu" id="colors" hidden>
+            <strong data-en="Accent color">Цвет оформления</strong>
+            <div class="swatches"></div>
+          </div>
+        </div>
+        <a class="utility github" href="https://github.com/bUmmy1337/legacylauncher" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon"><use href="#icon-github"/></svg></a>
+        <button class="utility burger" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Меню" data-label="Menu"><svg class="icon"><use href="#icon-menu"/></svg></button>
+      </div>
     </div>
+  </header>
 
-    <nav class="navbar">
-        <div class="navbar-left">
-            <div class="logo">LegacyMirror</div>
-            <div class="nav-links">
-                <a href="#home" data-translate="home">Главная</a>
-                <a href="#download" data-translate="download">Скачать</a>
-                <a href="#features" data-translate="features">Возможности</a>
-                <a href="#faq">FAQ</a>
-                <a href="#support" data-translate="support">Поддержка</a>
+  <main id="main">
+    <section class="hero" aria-label="Legacy Launcher">
+      <div class="landscape" aria-hidden="true">
+        <canvas class="active" width="960" height="410" data-world="sunset"></canvas>
+        <canvas width="960" height="410" data-world="frost"></canvas>
+        <canvas width="960" height="410" data-world="blossom"></canvas>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="intro">
+          <button class="release" type="button" aria-haspopup="dialog" data-dialog="release-info">
+            <span class="status"></span>
+            <span data-en="Stable version">Стабильная версия</span>
+            <span data-version></span>
+            <svg class="icon tiny"><use href="#icon-right"/></svg>
+          </button>
+          <h1>
+            <span class="sr-only">Legacy Launcher</span>
+            <svg class="wordmark" viewBox="0 0 92 28.5" fill="currentColor" aria-hidden="true">
+              <defs>
+                <path id="L" d="M0 0h3.4v9h6v3H0Z"/>
+                <path id="E" d="M0 0h9.5v2.8H3.4v1.9h5.1v2.6H3.4v1.9h6.1V12H0Z"/>
+                <path id="G" d="M1.5 0H10v2.9H3.4v6.2h3.4V7.4H5V5h5.1v5.5H8.6V12H1.5v-1.5H0v-9h1.5Z"/>
+                <path id="A" fill-rule="evenodd" d="M1.5 0h7.4v1.5h1.5V12H7V8.5H3.4V12H0V1.5h1.5ZM3.4 2.9v2.9H7V2.9Z"/>
+                <path id="C" d="M1.5 0h8v3H3.4v6h6.1v3h-8v-1.5H0v-9h1.5Z"/>
+                <path id="Y" d="M0 0h3.4v4.4H7V0h3.4v5.8H9v1.5H7V12H3.4V7.3h-2V5.8H0Z"/>
+                <path id="U" d="M0 0h3.4v9.1h3.5V0h3.4v10.5H8.8V12H1.5v-1.5H0Z"/>
+                <path id="N" d="M0 0h3.4v1.7H5v2h1.5v1.9h1V0h3.2v12H7.5v-1.8H6v-2H4.5v-2H3.2V12H0Z"/>
+                <path id="H" d="M0 0h3.4v4.5H7V0h3.4v12H7V7.5H3.4V12H0Z"/>
+                <path id="R" fill-rule="evenodd" d="M0 0h8.9v1.5h1.5v5H8.9v1.8h1.6V12H7V9.8H5.5V8.1H3.4V12H0ZM3.4 2.8v2.6H7V2.8Z"/>
+                <g id="legacy">
+                  <use href="#L"/><use href="#E" x="10.9"/><use href="#G" x="21.9"/><use href="#A" x="33.5"/><use href="#C" x="45.4"/><use href="#Y" x="56.4"/>
+                </g>
+                <g id="launcher">
+                  <use href="#L"/><use href="#A" x="10.9"/><use href="#U" x="22.8"/><use href="#N" x="34.6"/><use href="#C" x="46.8"/><use href="#H" x="57.8"/><use href="#E" x="69.7"/><use href="#R" x="80.7"/>
+                </g>
+              </defs>
+              <use href="#legacy" y="1.1" fill="#939799"/><use href="#legacy" fill="#fffdf6"/>
+              <use href="#launcher" y="16.1" class="depth"/><use href="#launcher" y="15"/>
+            </svg>
+          </h1>
+          <p class="lead" data-en="A free launcher for Minecraft: Java&nbsp;Edition with support for mods, modpacks and custom skins.">Бесплатный лаунчер для Minecraft: Java&nbsp;Edition с&nbsp;поддержкой модов, сборок и скинов.</p>
+          <div class="hero-actions">
+            <div class="primary-action popover">
+              <a href="#download" id="quick-download" class="button">
+                <svg class="icon"><use href="#icon-download"/></svg>
+                <span data-en="Download launcher">Скачать лаунчер</span>
+              </a>
+              <button class="choose" type="button" aria-label="Другие платформы" data-label="Other platforms" aria-controls="platforms" aria-expanded="false"><svg class="icon"><use href="#icon-down"/></svg></button>
+              <div class="menu" id="platforms" hidden>
+                <a href="#download" data-en="All downloads">Все загрузки</a>
+              </div>
             </div>
-        </div>
-        <div class="navbar-right">
-            <div class="language-switcher">
-                <button class="language-toggle" data-lang="ru" onclick="setLanguage('ru')">
-                    <span class="flag-icon flag-ru"></span>
-                    <span>RU</span>
-                </button>
-                <button class="language-toggle" data-lang="en" onclick="setLanguage('en')">
-                    <span class="flag-icon flag-en"></span>
-                    <span>EN</span>
-                </button>
-            </div>
-            <button class="mobile-menu" onclick="toggleMobileMenu()">
-                <i class="fas fa-bars"></i>
+            <button class="button secondary" type="button" data-dialog="screenshots" aria-haspopup="dialog">
+              <svg class="icon"><use href="#icon-gallery"/></svg>
+              <span data-en="Screenshots">Скриншоты</span>
             </button>
+          </div>
+          <p class="mirror-note"><svg class="icon"><use href="#icon-shield"/></svg><span data-en="Unofficial Legacy Launcher mirror">Неофициальное зеркало Legacy Launcher</span></p>
         </div>
-    </nav>
+        <div class="scenes" role="group" aria-label="Пейзаж" data-label="Scenery">
+          <button type="button" class="arrow" aria-label="Предыдущий пейзаж" data-label="Previous landscape" data-scene-step="-1"><svg class="icon"><use href="#icon-left"/></svg></button>
+          <div class="dots">
+            <button type="button" aria-label="Закат в долине" data-label="Valley at sunset" aria-pressed="true"></button>
+            <button type="button" aria-label="Северное сияние" data-label="Northern lights" aria-pressed="false"></button>
+            <button type="button" aria-label="Цветущая сакура" data-label="Cherry blossom" aria-pressed="false"></button>
+          </div>
+          <button type="button" class="arrow" aria-label="Следующий пейзаж" data-label="Next landscape" data-scene-step="1"><svg class="icon"><use href="#icon-right"/></svg></button>
+        </div>
+      </div>
+    </section>
 
-    <section class="hero fade-content" id="home">
-        <div class="hero-badge">
-            <span data-translate="version">✨ Версия 167.1 доступна</span>
-        </div>
-        <h1>Legacy <span class="hero-gradient">Launcher</span></h1>
-        <p data-translate="hero-description">Самый быстрый способ начать играть в Minecraft</p>
-        <a href="#download" class="download-btn">
-            <i class="fas fa-download"></i>
-            <span data-translate="download-now">Скачать сейчас</span>
+    <section id="features" class="wrap features" aria-label="Возможности" data-label="Features">
+      <article>
+        <div class="item lightning"></div>
+        <h2 data-en="Quick launch">Быстрый запуск</h2>
+        <p data-en="Pick a version and launch the game in a few clicks.">Выберите версию и начните играть за пару кликов.</p>
+      </article>
+      <article>
+        <div class="item block"></div>
+        <h2 data-en="Game versions">Все версии игры</h2>
+        <p data-en="From early alpha builds to recent releases and snapshots.">От первых альфа-версий до свежих релизов и снапшотов.</p>
+      </article>
+      <article>
+        <div class="item potion"></div>
+        <h2 data-en="Mods and modpacks">Моды и сборки</h2>
+        <p data-en="Install Forge or Fabric and put together your own modpack.">Установите Forge или Fabric и соберите свой набор модов.</p>
+      </article>
+      <article>
+        <div class="item gem"></div>
+        <h2 data-en="Custom skins">Свои скины</h2>
+        <p data-en="Connect an Ely.by account to use your own skin in the game.">Подключите аккаунт Ely.by и меняйте облик персонажа.</p>
+      </article>
+    </section>
+
+    <section class="wrap section download" id="download">
+      <div class="section-title">
+        <h2 data-en="Download the launcher">Скачать лаунчер</h2>
+        <button class="text-link" data-dialog="release-info" aria-haspopup="dialog" type="button">
+          <span data-en="What's new">Что нового</span><span data-version></span><svg class="icon"><use href="#icon-right"/></svg>
+        </button>
+      </div>
+      <p class="subheading" data-en="Choose your operating system. The launcher checks for updates when it starts.">Выберите операционную систему. При запуске лаунчер сам проверит обновления.</p>
+      <div class="downloads">
+        <a class="platform" data-os="windows" data-mirror="LegacyLauncher_Installer_legacy.exe" href="https://dl.llaun.ch/legacy/installer">
+          <svg class="icon"><use href="#icon-windows"/></svg>
+          <span><strong>Windows</strong><small data-en="Installer · .exe">Установщик · .exe</small></span>
+          <svg class="icon action"><use href="#icon-download"/></svg>
         </a>
+        <a class="platform" data-os="macos" data-mirror="TL_legacy.dmg" href="https://dl.llaun.ch/legacy/dmg">
+          <svg class="icon"><use href="#icon-macos"/></svg>
+          <span><strong>macOS</strong><small>Intel / Rosetta · .dmg</small></span>
+          <svg class="icon action"><use href="#icon-download"/></svg>
+        </a>
+        <a class="platform" data-os="linux" data-mirror="TL_legacy.deb" href="https://dl.llaun.ch/legacy/deb">
+          <svg class="icon"><use href="#icon-linux"/></svg>
+          <span><strong>Linux</strong><small>Debian / Ubuntu ·&nbsp;.deb</small></span>
+          <svg class="icon action"><use href="#icon-download"/></svg>
+        </a>
+        <a class="platform" data-os="chromeos" href="https://docs.llaun.ch/faq/chromeos" target="_blank" rel="noopener">
+          <svg class="icon"><use href="#icon-chromeos"/></svg>
+          <span><strong>ChromeOS</strong><small data-en="Setup guide">Как установить</small></span>
+          <svg class="icon action"><use href="#icon-external"/></svg>
+        </a>
+        <a class="platform" id="jar" data-mirror="LegacyLauncher_legacy.jar" href="https://dl.llaun.ch/legacy/bootstrap">
+          <svg class="icon"><use href="#icon-jar"/></svg>
+          <span><strong data-en="Universal">Универсальная</strong><small>Java · .jar</small></span>
+          <svg class="icon action"><use href="#icon-download"/></svg>
+        </a>
+        <a class="platform" data-mirror="LegacyLauncher_Portable_legacy.zip" href="https://dl.llaun.ch/legacy/portable">
+          <svg class="icon"><use href="#icon-portable"/></svg>
+          <span><strong data-en="Portable">Портативная</strong><small>Windows · .zip</small></span>
+          <svg class="icon action"><use href="#icon-download"/></svg>
+        </a>
+        <a class="platform" href="https://flathub.org/apps/ch.tlaun.TL" target="_blank" rel="noopener">
+          <svg class="icon"><use href="#icon-package"/></svg>
+          <span><strong>Flathub</strong><small>Linux · Flatpak</small></span>
+          <svg class="icon action"><use href="#icon-external"/></svg>
+        </a>
+        <a class="platform" href="https://adoptium.net/temurin/releases/" target="_blank" rel="noopener">
+          <svg class="icon"><use href="#icon-java"/></svg>
+          <span><strong>Java</strong><small>Adoptium · Temurin</small></span>
+          <svg class="icon action"><use href="#icon-external"/></svg>
+        </a>
+      </div>
+      <p class="fallback"><span data-en="Official download unavailable?">Официальная загрузка недоступна?</span>
+        <button class="text-link" data-dialog="mirrors" type="button" aria-haspopup="dialog" data-en="Get a copy from GitHub">Скачать с зеркала на GitHub</button>
+      </p>
     </section>
 
-    <section class="download fade-content" id="download">
-        <h2 data-translate="choose-platform">Выберите платформу</h2>
-        <div class="download-grid">
-            <a href="https://github.com/bUmmy1337/legacylauncher/releases/download/launcher/LegacyLauncher_Installer_legacy.exe" class="platform-btn" data-os="windows">
-                <i class="fab fa-windows"></i>
-                <span>Windows (.exe)</span>
-            </a>
-            <a href="https://github.com/bUmmy1337/legacylauncher/releases/download/launcher/TL_legacy.dmg" class="platform-btn" data-os="macos">
-                <i class="fab fa-apple"></i>
-                <span>macOS (.dmg)</span>
-            </a>
-            <a href="https://github.com/bUmmy1337/legacylauncher/releases/download/launcher/TL_legacy.deb" class="platform-btn" data-os="linux">
-                <i class="fab fa-linux"></i>
-                <span>Linux (.deb)</span>
-            </a>
-            <a href="https://docs.llaun.ch/faq/chromeos" class="platform-btn" data-os="chromeos">
-                <i class="fab fa-chrome"></i>
-                <span>ChromeOS</span>
-            </a>
-            <a href="https://flathub.org/apps/ch.tlaun.TL" class="platform-btn" data-os="linux">
-                <i class="fas fa-cube"></i>
-                <span>Flathub</span>
-            </a>
-            <a href="https://github.com/bUmmy1337/legacylauncher/releases/download/launcher/LegacyLauncher_legacy.jar" class="platform-btn">
-                <i class="fab fa-java"></i>
-                <span data-translate="universal-jar">Универсальный .jar</span>
-            </a>
-            <a href="https://github.com/bUmmy1337/legacylauncher/releases/download/launcher/LegacyLauncher_Portable_legacy.zip" class="platform-btn" data-os="windows">
-                <i class="fas fa-file-archive"></i>
-                <span data-translate="portable-version">Портативная версия</span>
-            </a>
-            <a href="https://adoptium.net/temurin/releases/" class="platform-btn" target="_blank">
-                <i class="fas fa-coffee"></i>
-                <span data-translate="java-adoptium">Java от Adoptium</span>
-            </a>
-        </div>
-        <p class="download-note" data-translate="stable-version">Стабильная версия</p>
+    <section class="wrap section faq" id="faq">
+      <div>
+        <h2 data-en="FAQ">Частые вопросы</h2>
+        <a class="text-link" href="https://docs.llaun.ch/" target="_blank" rel="noopener"><span data-en="Launcher documentation">Документация лаунчера</span><svg class="icon"><use href="#icon-external"/></svg></a>
+      </div>
+      <div class="questions">
+        <details name="faq">
+          <summary data-en="Is Legacy Launcher free?">Legacy Launcher бесплатный?</summary>
+          <p data-en="Yes. The launcher is free to use. Minecraft: Java Edition is sold separately.">Да, сам лаунчер бесплатный. Minecraft: Java Edition приобретается отдельно.</p>
+        </details>
+        <details name="faq">
+          <summary data-en="Where do the files come from?">Откуда берутся файлы и как их проверить?</summary>
+          <p data-en="The installers come from the developer’s download server. The universal JAR is checked against the official manifest when the mirror is built. The GitHub copies may be older.">Установщики загружаются с сервера разработчика. При сборке зеркала мы сверяем SHA-256 универсального JAR с официальным манифестом. Резервные копии на GitHub могут быть старше.</p>
+          <button class="text-link" type="button" data-dialog="release-info" data-en="View version and SHA-256">Посмотреть версию и SHA-256</button>
+        </details>
+        <details name="faq">
+          <summary data-en="How do I install mods and modpacks?">Как установить моды и сборки?</summary>
+          <p data-en="Choose a Minecraft version with Forge or Fabric and run it once. Put compatible mods in the mods folder inside the game directory, then restart Minecraft.">Выберите версию Minecraft с Forge или Fabric и запустите её один раз. Поместите совместимые моды в папку mods в каталоге игры, затем перезапустите Minecraft.</p>
+          <a class="text-link" href="https://docs.llaun.ch/mods/installation" target="_blank" rel="noopener" data-en="Mod installation guide">Инструкция по установке модов</a>
+        </details>
+        <details name="faq">
+          <summary data-en="How do I change my skin?">Как сменить скин?</summary>
+          <p data-en="Upload a skin to your Ely.by profile. In the launcher, open the account manager and sign in with that profile. Friends using the same skin service will see your skin.">Загрузите скин в профиль Ely.by. В лаунчере откройте менеджер аккаунтов и войдите в этот профиль. Ваш скин увидят друзья, которые пользуются той же системой скинов.</p>
+        </details>
+        <details name="faq">
+          <summary data-en="Can I use cheats on a server?">Можно ли использовать читы на сервере?</summary>
+          <p data-en="Each server sets its own rules for mods and third-party clients. Check the rules before joining to avoid a ban.">Правила для модификаций и сторонних клиентов устанавливает администрация сервера. Проверьте их перед игрой, чтобы избежать блокировки.</p>
+        </details>
+        <details name="faq">
+          <summary data-en="Can I run the launcher from a USB drive?">Есть ли версия для флешки?</summary>
+          <p data-en="Yes. Download the portable Windows version, extract the ZIP file to the drive and follow the instructions inside.">Да. Скачайте портативную версию для Windows, распакуйте ZIP на флешку и следуйте инструкции внутри архива.</p>
+          <a class="text-link" href="#download" data-en="Go to downloads">Перейти к загрузкам</a>
+        </details>
+        <details name="faq">
+          <summary data-en="What if the game won’t start?">Что делать, если игра не запускается?</summary>
+          <p data-en="Try launching without mods. If that doesn’t help, open Help in the launcher, save the diagnostic report and include it when you contact support.">Попробуйте запустить игру без модов. Если это не поможет, откройте «Нужна помощь?» в лаунчере, сохраните отчёт об ошибке и приложите его к обращению в поддержку.</p>
+          <a class="text-link" href="#support" data-en="Contact support">Связаться с поддержкой</a>
+        </details>
+      </div>
     </section>
 
-    <section class="features fade-content" id="features">
-        <div class="feature-card">
-            <i class="fas fa-leaf feature-icon"></i>
-            <h3 data-translate="lightweight-title">Лёгкость и быстрота</h3>
-            <p data-translate="lightweight-desc">Оптимизированный код и минимальное потребление ресурсов вашего компьютера</p>
-        </div>
-        <div class="feature-card">
-            <i class="fas fa-heartbeat feature-icon"></i>
-            <h3 data-translate="stability-title">Стабильность</h3>
-            <p data-translate="stability-desc">Плавный запуск и работа игры без вылетов и зависаний</p>
-        </div>
-        <div class="feature-card">
-            <i class="fas fa-palette feature-icon"></i>
-            <h3 data-translate="customization-title">Кастомизация</h3>
-            <p data-translate="customization-desc">Настройте интерфейс под себя, устанавливайте кастомные темы и делитесь ими</p>
-        </div>
-        <div class="feature-card">
-            <i class="fas fa-paperclip feature-icon"></i>
-            <h3 data-translate="logging-title">Система логов</h3>
-            <p data-translate="logging-desc">Уникальная система отчётов об ошибках, которые могут помочь вам решить проблемы с игрой</p>
-        </div>
+    <section class="wrap support" id="support">
+      <canvas width="960" height="410" aria-hidden="true"></canvas>
+      <div>
+        <h2 data-en="Need help?">Нужна помощь?</h2>
+        <p data-en="Ask the Legacy Launcher community.">Задайте вопрос сообществу Legacy Launcher.</p>
+      </div>
+      <div class="communities">
+        <a href="https://discord.gg/tl-russkoiazychnyi-filial-177087343511994368" target="_blank" rel="noopener">Discord<svg class="icon"><use href="#icon-external"/></svg></a>
+        <a href="https://t.me/tl_chat_ru/687311" target="_blank" rel="noopener">Telegram<svg class="icon"><use href="#icon-external"/></svg></a>
+        <a href="https://vk.com/legacylauncher" target="_blank" rel="noopener">VK<svg class="icon"><use href="#icon-external"/></svg></a>
+      </div>
     </section>
+  </main>
 
-    <section class="faq fade-content" id="faq">
-        <h2 data-translate="faq-title">Частые вопросы</h2>
-        
-        <div class="faq-item">
-            <div class="faq-question" onclick="toggleAnswer(1)">
-                <span data-translate="faq-free-question">Это бесплатно?</span>
-                <i class="fas fa-chevron-down"></i>
-            </div>
-            <div class="faq-answer" id="answer1">
-                <p data-translate="faq-free-answer">Да, лаунчер полностью бесплатный. В нём нет и никогда не будет платных функций.</p>
-            </div>
-        </div>
+  <footer class="wrap">
+    <div class="footer-top">
+      <a class="brand" href="#home"><img src="assets/brand.svg" width="31" height="34" alt=""><span>Legacy<span>Mirror</span></span></a>
+      <a href="https://llaun.ch/" target="_blank" rel="noopener" data-en="Official website">Официальный сайт</a>
+      <a href="https://github.com/bUmmy1337/legacylauncher" target="_blank" rel="noopener">GitHub</a>
+      <a href="mailto:contact@circlemc.ru">contact@circlemc.ru</a>
+      <a class="arrow" href="#home" aria-label="Наверх" data-label="Back to top"><svg class="icon"><use href="#icon-up"/></svg></a>
+    </div>
+    <p data-en="LegacyMirror is an unofficial mirror. All launcher rights belong to Legacy Launcher. This is not an official Minecraft product and is not endorsed by or affiliated with Mojang or Microsoft.">LegacyMirror — неофициальное зеркало. Все права на лаунчер принадлежат Legacy Launcher. Проект не является официальным продуктом Minecraft, не связан с Mojang или Microsoft и не одобрен ими.</p>
+  </footer>
 
-        <div class="faq-item">
-            <div class="faq-question" onclick="toggleAnswer(2)">
-                <span data-translate="faq-virus-question">Есть ли вирусы?</span>
-                <i class="fas fa-chevron-down"></i>
-            </div>
-            <div class="faq-answer" id="answer2">
-                <p data-translate="faq-virus-answer1">Legacy Launcher полностью безопасен. Если вы скачаете лаунчер с этой страницы, мы гарантируем то, что он не будет содержать никаких вирусов.</p>
-                <p data-translate="faq-virus-answer2">Если вы знакомы с разработкой на Java, являетесь специалистом по кибербезопасности, ну или просто хотите поиграться, для вас доступны исходники лаунчера.</p>
-            </div>
-        </div>
-
-        <div class="faq-item">
-            <div class="faq-question" onclick="toggleAnswer(3)">
-                <span data-translate="faq-cheats-question">Можно ли устанавливать читы?</span>
-                <i class="fas fa-chevron-down"></i>
-            </div>
-            <div class="faq-answer" id="answer3">
-                <p data-translate="faq-cheats-answer1">Да, лаунчер позволяет игрокам запускать любые версии игры без ограничений.</p>
-                <p data-translate="faq-cheats-answer2">Мы не рекомендуем пользоваться читами там, где это запрещено.</p>
-            </div>
-        </div>
-
-        <div class="faq-item">
-            <div class="faq-question" onclick="toggleAnswer(4)">
-                <span data-translate="faq-mods-question">Можно ли устанавливать моды и сборки?</span>
-                <i class="fas fa-chevron-down"></i>
-            </div>
-            <div class="faq-answer" id="answer4">
-                <p data-translate="faq-mods-answer">Да, можно! Для вашего удобства в лаунчере можно выбрать версии с Forge и Fabric. Авторы также оставили возможность устанавливать их вручную.</p>
-            </div>
-        </div>
-
-        <div class="faq-item">
-            <div class="faq-question" onclick="toggleAnswer(5)">
-                <span data-translate="faq-skins-question">Можно ли менять скины в Legacy Launcher?</span>
-                <i class="fas fa-chevron-down"></i>
-            </div>
-            <div class="faq-answer" id="answer5">
-                <p data-translate="faq-skins-answer">Да, конечно! Для этого вам и вашим друзьям следует использовать бесплатный аккаунт Ely.by. Его можно добавить в лаунчере в меню аккаунтов.</p>
-            </div>
-        </div>
-
-        <div class="faq-item">
-            <div class="faq-question" onclick="toggleAnswer(6)">
-                <span data-translate="faq-portable-question">Есть ли у Legacy Launcher портативная сборка?</span>
-                <i class="fas fa-chevron-down"></i>
-            </div>
-            <div class="faq-answer" id="answer6">
-                <p data-translate="faq-portable-answer">Да, есть. Можете скачать портативную сборку в разделе загрузок. Инструкции найдете внутри архива.</p>
-            </div>
-        </div>
-
-        <div class="faq-item">
-            <div class="faq-question" onclick="toggleAnswer(7)">
-                <span data-translate="faq-help-question">У меня не получается запустить игру. Что делать?</span>
-                <i class="fas fa-chevron-down"></i>
-            </div>
-            <div class="faq-answer" id="answer7">
-                <p data-translate="faq-help-answer">Обратитесь в бесплатную поддержку по ссылкам ниже.</p>
-            </div>
-        </div>
-    </section>
-
-    <section class="support fade-content" id="support">
-        <h2 data-translate="support">Поддержка</h2>
-        <div class="support-grid">
-            <a href="https://discord.gg/tl-russkoiazychnyi-filial-177087343511994368" class="support-card discord">
-                <i class="fab fa-discord"></i>
-                <span data-translate="discord-server">Discord сервер</span>
-            </a>
-            <a href="https://vk.com/legacylauncher" class="support-card vk">
-                <i class="fab fa-vk"></i>
-                <span data-translate="vk-community">Сообщество VK</span>
-            </a>
-            <a href="https://t.me/tl_chat_ru/687311" class="support-card telegram">
-                <i class="fab fa-telegram"></i>
-                <span data-translate="telegram-chat">Telegram чат</span>
-            </a>
-        </div>
-    </section>
-
-    <footer class="fade-content">
-        <p data-translate="disclaimer">LegacyMirror не аффилирован с Mojang или Microsoft. Все права принадлежат их законным владельцам.</p>
-        <div class="social-links">
-            <a href="https://discord.gg/tl-russkoiazychnyi-filial-177087343511994368" aria-label="Discord">
-                <i class="fab fa-discord"></i>
-            </a>
-            <a href="https://github.com/bUmmy1337/legacylauncher/tree/main" aria-label="GitHub">
-                <i class="fab fa-github"></i>
-            </a>
-            <a href="https://t.me/tl_chat_ru/" aria-label="Telegram">
-                <i class="fab fa-telegram"></i>
-            </a>
-        </div>
-        <p style="margin-top: 2rem; color: var(--text-secondary);" data-translate="copyright">© 2025-2026 LegacyMirror. Все права на лаунчер принадлежат Legacy Launcher.</p>
-    </footer>
-
-    <script>
-        // Translations object
-        const translations = {
-            ru: {
-                'theme': 'Тема',
-                'vibrant': 'Яркие',
-                'pastel': 'Пастельные',
-                'home': 'Главная',
-                'download': 'Скачать',
-                'features': 'Возможности',
-                'support': 'Поддержка',
-                'version': '✨ Версия 167.1 доступна',
-                'hero-description': 'Самый быстрый способ начать играть в Minecraft',
-                'download-now': 'Скачать сейчас',
-                'choose-platform': 'Выберите платформу',
-                'universal-jar': 'Универсальный .jar',
-                'portable-version': 'Портативная версия',
-                'java-adoptium': 'Java от Adoptium',
-                'stable-version': 'Стабильная версия',
-                'lightweight-title': 'Лёгкость и быстрота',
-                'lightweight-desc': 'Оптимизированный код и минимальное потребление ресурсов вашего компьютера',
-                'stability-title': 'Стабильность',
-                'stability-desc': 'Плавный запуск и работа игры без вылетов и зависаний',
-                'customization-title': 'Кастомизация',
-                'customization-desc': 'Настройте интерфейс под себя, устанавливайте кастомные темы и делитесь ими',
-                'logging-title': 'Система логов',
-                'logging-desc': 'Уникальная система отчётов об ошибках, которые могут помочь вам решить проблемы с игрой',
-                'faq-title': 'Частые вопросы',
-                'faq-free-question': 'Это бесплатно?',
-                'faq-free-answer': 'Да, лаунчер полностью бесплатный. В нём нет и никогда не будет платных функций.',
-                'faq-virus-question': 'Есть ли вирусы?',
-                'faq-virus-answer1': 'Legacy Launcher полностью безопасен. Если вы скачаете лаунчер с этой страницы, мы гарантируем то, что он не будет содержать никаких вирусов.',
-                'faq-virus-answer2': 'Если вы знакомы с разработкой на Java, являетесь специалистом по кибербезопасности, ну или просто хотите поиграться, для вас доступны исходники лаунчера.',
-                'faq-cheats-question': 'Можно ли устанавливать читы?',
-                'faq-cheats-answer1': 'Да, лаунчер позволяет игрокам запускать любые версии игры без ограничений.',
-                'faq-cheats-answer2': 'Мы не рекомендуем пользоваться читами там, где это запрещено.',
-                'faq-mods-question': 'Можно ли устанавливать моды и сборки?',
-                'faq-mods-answer': 'Да, можно! Для вашего удобства в лаунчере можно выбрать версии с Forge и Fabric. Авторы также оставили возможность устанавливать их вручную.',
-                'faq-skins-question': 'Можно ли менять скины в Legacy Launcher?',
-                'faq-skins-answer': 'Да, конечно! Для этого вам и вашим друзьям следует использовать бесплатный аккаунт Ely.by. Его можно добавить в лаунчере в меню аккаунтов.',
-                'faq-portable-question': 'Есть ли у Legacy Launcher портативная сборка?',
-                'faq-portable-answer': 'Да, есть. Можете скачать портативную сборку в разделе загрузок. Инструкции найдете внутри архива.',
-                'faq-help-question': 'У меня не получается запустить игру. Что делать?',
-                'faq-help-answer': 'Обратитесь в бесплатную поддержку по ссылкам ниже.',
-                'discord-server': 'Discord сервер',
-                'vk-community': 'Сообщество VK',
-                'telegram-chat': 'Telegram чат',
-                'disclaimer': 'LegacyMirror не аффилирован с Mojang или Microsoft. Все права принадлежат их законным владельцам.',
-                'copyright': '© 2025 LegacyMirror. Все права на лаунчер принадлежат Legacy Launcher.',
-                'your-platform': 'Ваша ОС'
-            },
-            en: {
-                'theme': 'Theme',
-                'vibrant': 'Vibrant',
-                'pastel': 'Pastel',
-                'home': 'Home',
-                'download': 'Download',
-                'features': 'Features',
-                'support': 'Support',
-                'version': '✨ Version 167.1 available',
-                'hero-description': 'The fastest way to start playing Minecraft',
-                'download-now': 'Download Now',
-                'choose-platform': 'Choose Platform',
-                'universal-jar': 'Universal .jar',
-                'portable-version': 'Portable Version',
-                'java-adoptium': 'Java by Adoptium',
-                'stable-version': 'Stable version',
-                'lightweight-title': 'Lightweight & Fast',
-                'lightweight-desc': 'Optimized code and minimal resource consumption on your computer',
-                'stability-title': 'Stability',
-                'stability-desc': 'Smooth game launch and operation without crashes or freezes',
-                'customization-title': 'Customization',
-                'customization-desc': 'Customize the interface to your liking, install custom themes and share them',
-                'logging-title': 'Logging System',
-                'logging-desc': 'Unique error reporting system that can help you solve game problems',
-                'faq-title': 'Frequently Asked Questions',
-                'faq-free-question': 'Is it free?',
-                'faq-free-answer': 'Yes, the launcher is completely free. There are no paid features and never will be.',
-                'faq-virus-question': 'Are there any viruses?',
-                'faq-virus-answer1': 'Legacy Launcher is completely safe. If you download the launcher from this page, we guarantee that it will not contain any viruses.',
-                'faq-virus-answer2': 'If you are familiar with Java development, are a cybersecurity specialist, or just want to play around, the launcher source code is available for you.',
-                'faq-cheats-question': 'Can I install cheats?',
-                'faq-cheats-answer1': 'Yes, the launcher allows players to run any version of the game without restrictions.',
-                'faq-cheats-answer2': 'We do not recommend using cheats where it is prohibited.',
-                'faq-mods-question': 'Can I install mods and modpacks?',
-                'faq-mods-answer': 'Yes, you can! For your convenience, you can select versions with Forge and Fabric in the launcher. The authors also left the possibility to install them manually.',
-                'faq-skins-question': 'Can I change skins in Legacy Launcher?',
-                'faq-skins-answer': 'Yes, of course! For this, you and your friends should use a free Ely.by account. It can be added in the launcher in the accounts menu.',
-                'faq-portable-question': 'Does Legacy Launcher have a portable build?',
-                'faq-portable-answer': 'Yes, there is. You can download the portable build in the downloads section. Instructions can be found inside the archive.',
-                'faq-help-question': "I can't launch the game. What should I do?",
-                'faq-help-answer': 'Contact free support using the links below.',
-                'discord-server': 'Discord Server',
-                'vk-community': 'VK Community',
-                'telegram-chat': 'Telegram Chat',
-                'disclaimer': 'LegacyMirror is not affiliated with Mojang or Microsoft. All rights belong to their rightful owners.',
-                'copyright': '© 2025 LegacyMirror. All launcher rights belong to Legacy Launcher.',
-                'your-platform': 'Your OS'
-            }
-        };
-
-        let currentLanguage = 'ru';
-
-        // Language Management
-        function setLanguage(lang) {
-            if (lang === currentLanguage) return;
-            
-            // Add fade out effect
-            document.querySelectorAll('.fade-content').forEach(el => {
-                el.classList.add('fade-out');
-            });
-            
-            setTimeout(() => {
-                currentLanguage = lang;
-                updateLanguage();
-                localStorage.setItem('selectedLanguage', lang);
-                
-                // Update language toggles
-                document.querySelectorAll('.language-toggle').forEach(toggle => {
-                    toggle.classList.remove('active');
-                });
-                document.querySelector(`[data-lang="${lang}"]`).classList.add('active');
-                
-                // Update HTML lang attribute
-                document.documentElement.lang = lang;
-                
-                // Update page title and meta
-                if (lang === 'en') {
-                    document.title = 'Legacy Launcher Mirror - Legendary Minecraft Launcher';
-                    document.querySelector('meta[property="og:title"]').content = 'Legacy Mirror';
-                    document.querySelector('meta[property="og:description"]').content = 'Unofficial mirror of the fastest and safest launcher.';
-                } else {
-                    document.title = 'Legacy Launcher Mirror - Легендарный лаунчер Minecraft';
-                    document.querySelector('meta[property="og:title"]').content = 'Legacy Mirror';
-                    document.querySelector('meta[property="og:description"]').content = 'Неофициальное зеркало самого быстрого и безопасного лаунчера.';
-                }
-                
-                // Remove fade out effect
-                document.querySelectorAll('.fade-content').forEach(el => {
-                    el.classList.remove('fade-out');
-                });
-            }, 150);
-        }
-
-        function updateLanguage() {
-            const elements = document.querySelectorAll('[data-translate]');
-            elements.forEach(element => {
-                const key = element.getAttribute('data-translate');
-                if (translations[currentLanguage] && translations[currentLanguage][key]) {
-                    element.textContent = translations[currentLanguage][key];
-                }
-            });
-        }
-
-        // Auto-detect language by geolocation and browser
-        async function detectLanguage() {
-            const savedLanguage = localStorage.getItem('selectedLanguage');
-            if (savedLanguage) {
-                currentLanguage = savedLanguage;
-                setLanguage(savedLanguage);
-                return;
-            }
-            
-            try {
-                // Try to detect by geolocation using IP
-                const response = await fetch('https://ipapi.co/json/');
-                const data = await response.json();
-                
-                // Countries where English should be default
-                const englishCountries = [
-                    'US', 'GB', 'CA', 'AU', 'NZ', 'IE', 'ZA', 'IN', 'SG', 
-                    'MY', 'PH', 'NG', 'KE', 'GH', 'UG', 'ZW', 'BW', 'MW'
-                ];
-                
-                if (englishCountries.includes(data.country_code)) {
-                    setLanguage('en');
-                    return;
-                }
-                
-                // Countries where Russian should be default
-                const russianCountries = [
-                    'RU', 'BY', 'KZ', 'KG', 'TJ', 'UZ', 'AM', 'AZ', 'GE', 'MD'
-                ];
-                
-                if (russianCountries.includes(data.country_code)) {
-                    setLanguage('ru');
-                    return;
-                }
-                
-            } catch (error) {
-                console.log('Geolocation detection failed, falling back to browser language');
-            }
-            
-            // Fallback to browser language
-            const browserLang = navigator.language || navigator.userLanguage;
-            if (browserLang.startsWith('en')) {
-                setLanguage('en');
-            } else if (browserLang.startsWith('ru')) {
-                setLanguage('ru');
-            } else {
-                // Default fallback based on more common usage
-                setLanguage('en');
-            }
-        }
-
-        // Theme Management
-        function setTheme(themeName) {
-            document.documentElement.setAttribute('data-theme', themeName);
-            localStorage.setItem('selectedTheme', themeName);
-            
-            // Update active state
-            document.querySelectorAll('.theme-option').forEach(option => {
-                option.classList.remove('active');
-            });
-            document.querySelector(`[data-theme="${themeName}"]`).classList.add('active');
-        }
-
-        function toggleThemeMenu() {
-            const menu = document.getElementById('themeMenu');
-            menu.classList.toggle('active');
-        }
-
-        // Close theme menu when clicking outside
-        document.addEventListener('click', (e) => {
-            const themeSwitcher = document.querySelector('.theme-switcher');
-            if (!themeSwitcher.contains(e.target)) {
-                document.getElementById('themeMenu').classList.remove('active');
-            }
-        });
-
-        // Load saved theme
-        const savedTheme = localStorage.getItem('selectedTheme') || 'vibrant-purple';
-        setTheme(savedTheme);
-
-        // FAQ Toggle
-        function toggleAnswer(id) {
-            const answer = document.getElementById(`answer${id}`);
-            const icon = answer.previousElementSibling.querySelector('i');
-            const isActive = answer.classList.contains('active');
-            
-            // Close all other answers
-            document.querySelectorAll('.faq-answer').forEach(item => {
-                item.classList.remove('active');
-            });
-            document.querySelectorAll('.faq-question i').forEach(item => {
-                item.style.transform = 'rotate(0deg)';
-            });
-            
-            // Toggle current answer
-            if (!isActive) {
-                answer.classList.add('active');
-                icon.style.transform = 'rotate(180deg)';
-            }
-        }
-
-        // Mobile Menu Toggle
-        function toggleMobileMenu() {
-            const navLinks = document.querySelector('.nav-links');
-            navLinks.classList.toggle('active');
-        }
-
-        // Platform Detection
-        function detectPlatform() {
-            const userAgent = navigator.userAgent.toLowerCase();
-            const platform = navigator.platform.toLowerCase();
-            
-            let detectedOS = '';
-            
-            if (userAgent.includes('win') || platform.includes('win')) {
-                detectedOS = 'windows';
-            } else if (userAgent.includes('mac') || platform.includes('mac')) {
-                detectedOS = 'macos';
-            } else if (userAgent.includes('linux') || platform.includes('linux')) {
-                detectedOS = 'linux';
-            } else if (userAgent.includes('cros')) {
-                detectedOS = 'chromeos';
-            }
-            
-            // Add "Your Platform" badge to detected platform
-            if (detectedOS) {
-                const platformBtns = document.querySelectorAll(`[data-os="${detectedOS}"]`);
-                if (platformBtns.length > 0 && !platformBtns[0].querySelector('.your-platform')) {
-                    const badge = document.createElement('div');
-                    badge.className = 'your-platform';
-                    badge.textContent = translations[currentLanguage]['your-platform'] || 'Your OS';
-                    platformBtns[0].style.position = 'relative';
-                    platformBtns[0].appendChild(badge);
-                }
-            }
-        }
-
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                    
-                    // Close mobile menu if open
-                    const navLinks = document.querySelector('.nav-links');
-                    navLinks.classList.remove('active');
-                }
-            });
-        });
-
-        // Add scroll effect to navbar
-        window.addEventListener('scroll', function() {
-            const navbar = document.querySelector('.navbar');
-            if (window.scrollY > 100) {
-                navbar.style.background = 'rgba(17, 17, 17, 0.95)';
-                navbar.style.backdropFilter = 'blur(25px)';
-            } else {
-                navbar.style.background = 'rgba(17, 17, 17, 0.8)';
-                navbar.style.backdropFilter = 'blur(20px)';
-            }
-        });
-
-        // Close mobile menu when clicking outside
-        document.addEventListener('click', function(e) {
-            const navbar = document.querySelector('.navbar');
-            const mobileMenu = document.querySelector('.mobile-menu');
-            const navLinks = document.querySelector('.nav-links');
-            
-            if (!navbar.contains(e.target) && navLinks.classList.contains('active')) {
-                navLinks.classList.remove('active');
-            }
-        });
-
-        // Intersection Observer for animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        // Initialize everything when DOM is loaded
-        document.addEventListener('DOMContentLoaded', function() {
-            // Initialize language detection
-            detectLanguage();
-            
-            // Initialize platform detection
-            detectPlatform();
-            
-            // Set up intersection observer for scroll animations
-            const animatedElements = document.querySelectorAll('.feature-card, .faq-item, .platform-btn');
-            animatedElements.forEach(el => {
-                observer.observe(el);
-            });
-            
-            // Add staggered animation delays
-            const heroElements = document.querySelectorAll('.hero > *');
-            heroElements.forEach((el, index) => {
-                el.style.animationDelay = `${index * 0.15}s`;
-            });
-            
-            const featureCards = document.querySelectorAll('.feature-card');
-            featureCards.forEach((card, index) => {
-                card.style.animationDelay = `${index * 0.1}s`;
-            });
-        });
-
-        // Add keyboard navigation support
-        document.addEventListener('keydown', function(e) {
-            // Close theme menu with Escape key
-            if (e.key === 'Escape') {
-                const themeMenu = document.getElementById('themeMenu');
-                const navLinks = document.querySelector('.nav-links');
-                
-                if (themeMenu.classList.contains('active')) {
-                    themeMenu.classList.remove('active');
-                }
-                
-                if (navLinks.classList.contains('active')) {
-                    navLinks.classList.remove('active');
-                }
-            }
-        });
-
-        // Performance optimization: Throttle scroll events
-        let ticking = false;
-        
-        function updateNavbar() {
-            const navbar = document.querySelector('.navbar');
-            if (window.scrollY > 100) {
-                navbar.style.background = 'rgba(17, 17, 17, 0.95)';
-                navbar.style.backdropFilter = 'blur(25px)';
-            } else {
-                navbar.style.background = 'rgba(17, 17, 17, 0.8)';
-                navbar.style.backdropFilter = 'blur(20px)';
-            }
-            ticking = false;
-        }
-
-        window.addEventListener('scroll', function() {
-            if (!ticking) {
-                requestAnimationFrame(updateNavbar);
-                ticking = true;
-            }
-        });
-
-        // Add loading state management
-        window.addEventListener('load', function() {
-            document.body.classList.add('loaded');
-            
-            // Trigger animations after page load
-            setTimeout(() => {
-                const heroElements = document.querySelectorAll('.hero > *');
-                heroElements.forEach(el => {
-                    el.style.opacity = '1';
-                    el.style.transform = 'translateY(0)';
-                });
-            }, 100);
-        });
-
-        // Add focus management for accessibility
-        document.querySelectorAll('.faq-question').forEach(question => {
-            question.setAttribute('tabindex', '0');
-            question.setAttribute('role', 'button');
-            question.setAttribute('aria-expanded', 'false');
-            
-            question.addEventListener('keydown', function(e) {
-                if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    this.click();
-                }
-            });
-        });
-
-        // Update aria-expanded when FAQ items are toggled
-        const originalToggleAnswer = window.toggleAnswer;
-        window.toggleAnswer = function(id) {
-            const question = document.querySelector(`#answer${id}`).previousElementSibling;
-            const isActive = document.getElementById(`answer${id}`).classList.contains('active');
-            
-            originalToggleAnswer(id);
-            
-            // Update aria-expanded
-            question.setAttribute('aria-expanded', !isActive ? 'true' : 'false');
-        };
-    </script>
+  <dialog id="release-info" aria-labelledby="release-title">
+    <button class="arrow close" type="button" aria-label="Закрыть" data-label="Close"><svg class="icon"><use href="#icon-close"/></svg></button>
+    <h2 id="release-title">Legacy Launcher <span data-version></span></h2>
+    <p data-en="Stable version · Release notes">Стабильная версия · Что нового</p>
+    <ul id="notes"></ul>
+    <div id="checksum" hidden><small>SHA-256 · LegacyLauncher.jar</small><code></code></div>
+    <a class="text-link" href="https://bootstrap.llaun.ch/legacy/bootstrap.json" target="_blank" rel="noopener"><span data-en="Official release manifest">Официальный манифест</span><svg class="icon"><use href="#icon-external"/></svg></a>
+  </dialog>
+  <dialog id="mirrors" aria-labelledby="mirrors-title">
+    <button class="arrow close" type="button" aria-label="Закрыть" data-label="Close"><svg class="icon"><use href="#icon-close"/></svg></button>
+    <h2 id="mirrors-title" data-en="GitHub mirror">Зеркало на GitHub</h2>
+    <p data-en="These are backup packages. They may be older than the current official release.">Резервные копии установщиков могут быть старше актуальной версии на сайте разработчика.</p>
+    <div class="backup-list"></div>
+  </dialog>
+  <dialog id="screenshots" aria-labelledby="gallery-title">
+    <button class="arrow close" type="button" aria-label="Закрыть" data-label="Close"><svg class="icon"><use href="#icon-close"/></svg></button>
+    <h2 id="gallery-title" data-en="Launcher screenshots">Скриншоты лаунчера</h2>
+    <img id="shot" width="1982" height="1191" alt="">
+    <div class="gallery-nav">
+      <button type="button" class="arrow" aria-label="Предыдущий скриншот" data-label="Previous screenshot" data-shot="-1"><svg class="icon"><use href="#icon-left"/></svg></button>
+      <span aria-live="polite"></span>
+      <button type="button" class="arrow" aria-label="Следующий скриншот" data-label="Next screenshot" data-shot="1"><svg class="icon"><use href="#icon-right"/></svg></button>
+    </div>
+  </dialog>
+  <aside id="download-hint" hidden role="status">
+    <span data-en="Download didn’t start?">Загрузка не началась?</span>
+    <a class="text-link local-jar" href="downloads/LegacyLauncher.jar" download hidden data-en="Download the current JAR for Java">Скачать актуальный JAR для Java</a>
+    <button type="button" class="text-link" data-dialog="mirrors" data-en="Try the GitHub mirror">Скачать с зеркала на GitHub</button>
+    <button class="arrow close" type="button" aria-label="Закрыть" data-label="Close"><svg class="icon"><use href="#icon-close"/></svg></button>
+  </aside>
 </body>
 </html>
-
